@@ -1,5 +1,6 @@
 {
   "skip": [
+    "^https://freeforcharity\\.github\\.io/.*",
     "^https://github.com/(?!FreeForCharity/FFC-IN-FFC_Single_Page_Template).*",
     "^https://www.linkedin.com/.*",
     "^https://twitter.com/.*",
