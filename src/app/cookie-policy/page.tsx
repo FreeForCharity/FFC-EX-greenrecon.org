@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/page-metadata'
-import { legalContact, publishedPhone, siteConfig } from '@/lib/site.config'
+import { policyCareOf, policyName, legalContact, publishedPhone } from '@/lib/site.config'
 import ContactEmail from '@/components/ui/ContactEmail'
 import ScrollableTable from '@/components/ui/ScrollableTable'
 import ContactLocation, { hasContactLocation } from '@/components/ui/ContactLocation'
@@ -14,7 +14,7 @@ const CANONICAL_PATH = '/cookie-policy'
 // per-page OG/Twitter handling is documented in src/lib/page-metadata.ts.
 export const metadata: Metadata = pageMetadata({
   title: PAGE_NAME,
-  description: `Cookie Policy for the ${siteConfig.name} website`,
+  description: `Cookie Policy for the ${policyName()} website`,
   canonical: CANONICAL_PATH,
 })
 
@@ -622,7 +622,8 @@ export default function CookiePolicy() {
           </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
             <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
-              <strong>Organization:</strong> {siteConfig.name}
+              <strong>Organization:</strong> {policyName()}
+              {policyCareOf()}
             </li>
             <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Email:</strong>{' '}
