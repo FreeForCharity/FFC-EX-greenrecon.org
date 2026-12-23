@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/page-metadata'
-import { legalContact, publishedPhone, siteConfig } from '@/lib/site.config'
+import { policyCareOf, policyName, legalContact, publishedPhone } from '@/lib/site.config'
 import ContactEmail from '@/components/ui/ContactEmail'
 import ContactLocation, { hasContactLocation } from '@/components/ui/ContactLocation'
 
@@ -13,13 +13,13 @@ const CANONICAL_PATH = '/terms-of-service'
 // per-page OG/Twitter handling is documented in src/lib/page-metadata.ts.
 export const metadata: Metadata = pageMetadata({
   title: PAGE_NAME,
-  description: `Terms of Service for the ${siteConfig.name} website`,
+  description: `Terms of Service for the ${policyName()} website`,
   canonical: CANONICAL_PATH,
 })
 
 export default function TermsOfService() {
   const legal = legalContact()
-  const name = siteConfig.name
+  const name = policyName()
   const phone = publishedPhone()
   return (
     <div className="pt-[130px] pb-[54px]">
@@ -229,8 +229,7 @@ export default function TermsOfService() {
           </h2>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These Terms shall be governed by and construed in accordance with the laws of the United
-            States and the State of North Carolina, without regard to its conflict of law
-            principles.
+            States and the State of Arizona, without regard to its conflict of law principles.
           </p>
 
           {/* Changes to Terms */}
@@ -263,6 +262,7 @@ export default function TermsOfService() {
           </p>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             {name}
+            {policyCareOf()}
           </p>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             Email: <ContactEmail email={legal.email} className="text-[#0062CC] underline" />

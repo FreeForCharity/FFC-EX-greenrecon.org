@@ -522,3 +522,15 @@ export function irsStatusHref(): string {
   if (digits.length !== 9) return ''
   return `https://projects.propublica.org/nonprofits/organizations/${digits}`
 }
+
+/** True while `siteConfig` still holds Free For Charity's own details, not the charity's. */
+const usesSupporterDetails = () => siteConfig.name === siteConfig.supportedBy.name
+
+/** The organization the privacy, cookie and terms pages speak for. */
+export const policyName = () => (usesSupporterDetails() ? 'greenrecon.org' : siteConfig.name)
+
+/** Added after the name where those pages give Free For Charity's contact details. */
+export const policyCareOf = () =>
+  usesSupporterDetails()
+    ? `, care of ${siteConfig.supportedBy.name}, which provides this website`
+    : ''
