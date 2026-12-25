@@ -17,7 +17,7 @@
 # out entirely rather than list another organization's address, and add
 # `Contact: mailto:<address>` once the charity supplies one.
 
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://freeforcharity.github.io/FFC-EX-greenrecon.org/.well-known/security.txt
 Canonical: https://freeforcharity.github.io/FFC-EX-greenrecon.org/security.txt
