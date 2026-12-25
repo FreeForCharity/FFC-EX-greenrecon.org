@@ -1,0 +1,111 @@
+## NS
+nick.ns.cloudflare.com.
+athena.ns.cloudflare.com.
+## A
+172.67.174.87
+104.21.80.48
+## AAAA
+2606:4700:3035::6815:5030
+2606:4700:3036::ac43:ae57
+## MX
+0 greenrecon-org.mail.protection.outlook.com.
+## TXT
+"google-site-verification=Gt5-tabwnbemWBN3epRNfkauNeQr5BEKB0v6llJS-rk"
+"v=spf1 include:spf.protection.outlook.com -all"
+"MS=ms90391412"
+"brevo-code:03a779086d696d39a66e19ab7d150bcb"
+## SOA
+athena.ns.cloudflare.com. dns.cloudflare.com. 2423303299 10000 2400 604800 1800
+## CAA
+## DS
+## www
+172.67.174.87
+104.21.80.48
+## mail
+## autodiscover
+autodiscover.outlook.com.
+autodiscover.outlook.cloud.microsoft.
+acdcatm.autodiscover.mira.tm.svc.cloud.microsoft.
+autod.ms-acdc-autod.office.com.
+52.96.166.88
+52.96.165.24
+52.96.121.8
+52.96.166.72
+autodiscover.outlook.com.
+autodiscover.outlook.com.
+autodiscover.outlook.cloud.microsoft.
+acdcatm.autodiscover.mira.tm.svc.cloud.microsoft.
+autod.ms-acdc-autod.office.com.
+## autoconfig
+## _dmarc
+"v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com,mailto:dmarc@greenrecon.org; adkim=r; aspf=r"
+## selector1._domainkey
+selector1-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+selector1-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+selector1-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqufjYJh/dHkqzWtgn+cP5pSsBD0chTwXwoGP4/kkczl5HPQqzybqRkUPpbP7v3UUUvWjbe0YqBlizLRbDiJCL/nn8chzSonBGbMg08ptll6PAQEOTMB0Tuok1tnJlHYWv5Be6mcgERNdGZ4YgB0PhBqCR5FnjqJVqI7GbQyF9vbf4LLQ6Zf50SLyThSZxnhpy" "VImRFzbwEERXHW6ptOuiMBQTGRCaT/BWo4BDEiu5nV/MxGwF09gmxsTv//2lVzs321j+YxyMdaQUZZaYJOfa5ey7msxjKf/ggFjhj24sVHSqnHDEFiOwhok7lQdSiAHOF/xYC7W3kXcdKgakZhLvQIDAQAB;"
+## selector2._domainkey
+selector2-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+selector2-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+selector2-greenrecon-org._domainkey.greenrecon19d.y-v1.dkim.mail.microsoft.
+"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0eWyPF4+VZmEJl8HF8DUbIyT6sG6F6KGWf3hwDoH0GJhE433Tp6JD6X6Fa0qkZx8WJ1VF4tFPA9C2lNExKdy45FcFbhcVTFDWLcC8xrAz7m72Iqw5nRPh9IJy+0bL4RWRNdC19Mxm23AYjjqm58TiFzF4aSeVzbM/yT/tcsRlsRfsCJJHjCKO3UpY9DcE5X1H" "KqjaImoqXMqUkq7RJz8MqCax2c+CqL3Kn7qOxDY1ihRD6R2k6yS0ZD+OEY+RJI4BA1IePgg6twpRC/pfPhSr2ag1wDiRZPvaVKkrwonaCWr2hpfEv8524/7baoiwVgnRMZZmOtv0evh6hViXyEkRQIDAQAB;"
+## google._domainkey
+## default._domainkey
+## ftp
+## webmail
+## cpanel
+## staging
+## brevo1._domainkey
+b1.greenrecon-org.dkim.brevo.com.
+brevo19.dkim.brevo.com.
+b1.greenrecon-org.dkim.brevo.com.
+b1.greenrecon-org.dkim.brevo.com.
+brevo19.dkim.brevo.com.
+"k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwbRNmMHLd8i105CxWYpX+XCJTey4NtvAthzQD1f9671rRbyaW3iP8uY5YZVJrMvix70u+txW8S30U+wBkFHy84fBRIi0OGNt+Ma6a62AsIsV4mjX7rmaNGhLBY2jodQjxqi5debZLAEWGuIeoQxFdIHhYZE8x8ZZRSI8HSaYshQLbKTL17eub7Q4AWh46C0bDfWdhtCMHLU" "C8m3asxG/BwTUi3jZmmzCuf/1kf2zxW/96ctkyRPi5gaUo9VHoOu08tyiuI46OsXKS5XJD64VsTsx5xbpbOadpeddJGbFxEYSFZwklRmikoudmrXiVppK5RQh0jlImJ+HME1Bx1aIjwIDAQAB"
+## brevo2._domainkey
+b2.greenrecon-org.dkim.brevo.com.
+brevo20.dkim.brevo.com.
+b2.greenrecon-org.dkim.brevo.com.
+b2.greenrecon-org.dkim.brevo.com.
+brevo20.dkim.brevo.com.
+"k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApwnEzX2MrpihTeeHjaeGRkgcPQbR6nu/SSW8HBXvLbuxlC2KWqMZIgdUX/8tNYAQ5Km/dZmZhAPlAL493jNyVVGTq6xIxeWW+kO7YRDu5uHZ+epp6CERLIibBU7AZx7Sd2lzXWTWTc4NTL+/N6Bj0xPSOnbBrtqiRLGLIASedg5ijAVy7IdDe1pU/Vp8IOQoEV7DkTp1SxJ" "rJfDozdHiNyOhbmZ9DOeXAJNew+Y+FF7js3ewtyRXZjhQSgkm/2qt242vbI3okAstWPPKXAFz5UEaUFJrLYocAiea0S5VqZjZt9XmOX2IhXNoX3rJJODdD8u/ukifS+DZwDhWE2i5EwIDAQAB"
+## _mta-sts
+## through Cloudflare
+HTTP/2 200 
+date: Fri, 25 Dec 2026 02:50:26 GMT
+content-type: text/html; charset=utf-8
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Q8KOiU2Qbi0%2FFIZdlqzaVl0B96%2FQNzD%2FDH7T%2FSb4rRlcMz43uGSnWW6EDNzL0%2FqhN%2BbZOMhJ11I8%2BuEBSExybgUvgTDph2GL591nurAwOC4rb4jF%2B0Te32oq60JKwJmmRw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=2592000
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'none'
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-cache-status: DYNAMIC
+cf-ray: a6f489cb3e9d8e69-PDX
+alt-svc: h3=":443"; ma=86400
+
+## the InterServer server itself
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+link: <https://greenrecon.org/wp-json/>; rel="https://api.w.org/"
+cache-control: public, max-age=0
+expires: Fri, 25 Dec 2026 02:50:27 GMT
+date: Fri, 25 Dec 2026 02:50:28 GMT
+server: LiteSpeed
+vary: User-Agent
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+
+## whois
+curl: (28) Operation timed out after 30002 milliseconds with 0 bytes received
+robots.txt edge 200  origin 200 
+sitemap.xml edge 200  origin 301 https://greenrecon.org/sitemaps.xml
+wp-login.php edge 403  origin 200 
+wp-json/ edge 404  origin 200 
+zz-not-here/ edge 404  origin 404 
+.well-known/security.txt edge 404  origin 404 
+feed/ edge 404  origin 200 
+index.php edge 404  origin 301 https://greenrecon.org/

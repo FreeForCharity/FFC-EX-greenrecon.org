@@ -1,0 +1,300 @@
+## NS
+dorthy.ns.cloudflare.com.
+seth.ns.cloudflare.com.
+## A
+172.67.189.231
+104.21.10.38
+## AAAA
+2606:4700:3031::ac43:bde7
+2606:4700:3033::6815:a26
+## MX
+1 aspmx.l.google.com.
+10 alt3.aspmx.l.google.com.
+10 alt4.aspmx.l.google.com.
+5 alt1.aspmx.l.google.com.
+5 alt2.aspmx.l.google.com.
+## TXT
+"v=spf1 include:_spf.google.com -all"
+"google-site-verification=2T66hj0zLH5E_LR36UNhuYDUjf2Y_64XjwHZ-N8J8LI"
+## SOA
+dorthy.ns.cloudflare.com. dns.cloudflare.com. 2423459680 10000 2400 604800 1800
+## CAA
+## DS
+## www
+104.21.10.38
+172.67.189.231
+## mail
+## autodiscover
+## autoconfig
+## _dmarc
+## selector1._domainkey
+## selector2._domainkey
+## google._domainkey
+## default._domainkey
+## ftp
+## webmail
+## cpanel
+## staging
+## brevo1._domainkey
+## brevo2._domainkey
+## _mta-sts
+## through Cloudflare
+HTTP/2 200 
+date: Fri, 25 Dec 2026 02:51:18 GMT
+content-type: text/html; charset=UTF-8
+x-frame-options: sameorigin
+x-xss-protection: 1
+x-content-type-options: nosniff
+strict-transport-security: max-age=2592000 ; includeSubDomains ; preload
+referrer-policy: origin-when-cross-origin
+permissions-policy: accelerometer=(self), autoplay=(self), camera=(self), encrypted-media=(self), fullscreen=(self), geolocation=(self), gyroscope=(self), magnetometer=(self), microphone=(self), midi=(self), payment=(self), usb=(self)
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+link: <https://avengedfastpitch.org/wp-json/>; rel="https://api.w.org/"
+link: <https://avengedfastpitch.org/wp-json/wp/v2/pages/64>; rel="alternate"; title="JSON"; type="application/json"
+link: <https://avengedfastpitch.org/>; rel=shortlink
+server: cloudflare
+vary: User-Agent
+alt-svc: h3=":443"; ma=86400
+x-turbo-charged-by: LiteSpeed
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1m7WU497StER39mJNZFGEr7%2BBWC7%2B1RUWZYXYilyY69wXJEDBh7ylHBc1l3jheX1U3R%2Fzqf04pFKwXrwe2r3Wtb3%2B6hZ8jOEgwa8vicDOXpZU%2Fb7o9Ecm5cBYLm1we64hzDJ8mRgNw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a6f48af30c522d7c-PDX
+
+## the InterServer server itself
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+x-frame-options: sameorigin
+x-xss-protection: 1
+x-content-type-options: nosniff
+strict-transport-security: max-age=2592000 ; includeSubDomains ; preload
+referrer-policy: origin-when-cross-origin
+permissions-policy: accelerometer=(self), autoplay=(self), camera=(self), encrypted-media=(self), fullscreen=(self), geolocation=(self), gyroscope=(self), magnetometer=(self), microphone=(self), midi=(self), payment=(self), usb=(self)
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+link: <https://avengedfastpitch.org/wp-json/>; rel="https://api.w.org/"
+link: <https://avengedfastpitch.org/wp-json/wp/v2/pages/64>; rel="alternate"; title="JSON"; type="application/json"
+link: <https://avengedfastpitch.org/>; rel=shortlink
+date: Fri, 25 Dec 2026 02:51:19 GMT
+server: LiteSpeed
+vary: User-Agent
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+
+## whois
+{
+  "rdapConformance": [
+    "rdap_level_0",
+    "icann_rdap_response_profile_1",
+    "icann_rdap_technical_implementation_guide_1",
+    "redacted"
+  ],
+  "notices": [
+    {
+      "title": "Terms of Service",
+      "description": [
+        "Public Interest Registry provides this RDAP service for informational purposes only, and to assist persons in obtaining information about or related to a domain name registration record. Public Interest Registry does not guarantee its accuracy. Users accessing the Public Interest Registry RDAP service agree to use the data only for lawful purposes, and under no circumstances may this data be used to: a) allow, enable, or otherwise support the transmission by e-mail, telephone, or facsimile of mass unsolicited, commercial advertising or solicitations to entities other than the registrar's own existing customers and b) enable high volume, automated, electronic processes that send queries or data to the systems of Public Interest Registry or any ICANN-accredited registrar, except as reasonably necessary to register domain names or modify existing registrations. When using the Public Interest Registry RDAP service, please consider the following: the RDAP service is not a replacement for standard EPP commands to the SRS service. RDAP is not considered authoritative for registered domain objects. The RDAP service may be scheduled for downtime during production or OT&E maintenance periods. Queries to the RDAP services are throttled. If too many queries are received from a single IP address within a specified time, the service will begin to reject further queries for a period of time to prevent disruption of RDAP service access. Abuse of the RDAP system through data mining is mitigated by detecting and limiting bulk query access from single sources. Where applicable, the presence of a [Non-Public Data] tag indicates that such data is not made publicly available due to applicable data privacy laws or requirements. Should you wish to contact the registrant, please refer to the RDAP records available through the registrar URL listed above. Access to non-public data may be provided, upon request, where it can be reasonably confirmed that the requester holds a specific legitimate interest and a proper legal basis for accessing the withheld data. Access to this data can be requested by submitting a request to WHOISrequest@pir.org. Public Interest Registry Inc. reserves the right to modify these terms at any time. By submitting this query, you agree to abide by this policy."
+      ],
+      "links": [
+        {
+          "value": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+          "rel": "terms-of-service",
+          "href": "https://thenew.org/org-people/about-pir/policies/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "title": "Status Codes",
+      "description": [
+        "For more information on domain status codes, please visit https://icann.org/epp"
+      ],
+      "links": [
+        {
+          "value": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+          "rel": "glossary",
+          "href": "https://icann.org/epp",
+          "type": "application/rdap+json"
+        }
+      ]
+    },
+    {
+      "title": "RDDS Inaccuracy Complaint Form",
+      "description": [
+        "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+      ],
+      "links": [
+        {
+          "value": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+          "rel": "help",
+          "href": "https://icann.org/wicf",
+          "type": "application/rdap+json"
+        }
+      ]
+    }
+  ],
+  "ldhName": "avengedfastpitch.org",
+  "unicodeName": "avengedfastpitch.org",
+  "nameservers": [
+    {
+      "ldhName": "dorthy.ns.cloudflare.com",
+      "unicodeName": "dorthy.ns.cloudflare.com",
+      "objectClassName": "nameserver",
+      "handle": "e5707e8354fd478f9fc7a90cfbd9cf46-LROR",
+      "status": [
+        "associated"
+      ]
+    },
+    {
+      "ldhName": "seth.ns.cloudflare.com",
+      "unicodeName": "seth.ns.cloudflare.com",
+      "objectClassName": "nameserver",
+      "handle": "9be692d4197840fe8438f7c56c453d09-LROR",
+      "status": [
+        "associated"
+      ]
+    }
+  ],
+  "secureDNS": {
+    "delegationSigned": false,
+    "maxSigLife": 1
+  },
+  "redacted": [
+    {
+      "name": {
+        "type": "Registry Domain ID"
+      },
+      "prePath": "$.handle",
+      "pathLang": "jsonpath",
+      "method": "removal"
+    }
+  ],
+  "objectClassName": "domain",
+  "status": [
+    "client transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-07-25T21:41:32.05Z"
+    },
+    {
+      "eventAction": "registration",
+      "eventDate": "2025-07-25T21:41:32.05Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-08-12T02:15:31.167Z"
+    },
+    {
+      "eventAction": "last update of RDAP database",
+      "eventDate": "2026-12-25T02:51:20.197Z"
+    }
+  ],
+  "entities": [
+    {
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "eNom, LLC"
+          ]
+        ]
+      ],
+      "roles": [
+        "registrar"
+      ],
+      "publicIds": [
+        {
+          "type": "IANA Registrar ID",
+          "identifier": "48"
+        }
+      ],
+      "objectClassName": "entity",
+      "handle": "48",
+      "entities": [
+        {
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "version",
+                {},
+                "text",
+                "4.0"
+              ],
+              [
+                "fn",
+                {},
+                "text",
+                ""
+              ],
+              [
+                "tel",
+                {
+                  "type": "voice"
+                },
+                "uri",
+                "tel:+1.4165350123"
+              ],
+              [
+                "email",
+                {},
+                "text",
+                "pircompliance@tucows.com"
+              ]
+            ]
+          ],
+          "roles": [
+            "abuse"
+          ],
+          "objectClassName": "entity"
+        }
+      ],
+      "links": [
+        {
+          "value": "https://rdap.publicinterestregistry.org/rdap/entity/48",
+          "rel": "self",
+          "href": "https://rdap.publicinterestregistry.org/rdap/entity/48",
+          "type": "application/rdap+json"
+        },
+        {
+          "value": "https://enom.rdap.tucows.com",
+          "rel": "about",
+          "href": "https://enom.rdap.tucows.com",
+          "type": "application/rdap+json"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "value": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+      "rel": "related",
+      "href": "https://enom.rdap.tucows.com/domain/avengedfastpitch.org",
+      "type": "application/rdap+json"
+    },
+    {
+      "value": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+      "rel": "self",
+      "href": "https://rdap.publicinterestregistry.org/rdap/domain/avengedfastpitch.org",
+      "type": "application/rdap+json"
+    }
+  ]
+}robots.txt edge 200  origin 200 
+sitemap.xml edge 200  origin 200 
+wp-login.php edge 200  origin 200 
+wp-json/ edge 200  origin 200 
+zz-not-here/ edge 404  origin 404 
+.well-known/security.txt edge 404  origin 404 
+feed/ edge 200  origin 200 
+index.php edge 301 https://avengedfastpitch.org/ origin 301 https://avengedfastpitch.org/
