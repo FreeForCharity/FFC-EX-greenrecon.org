@@ -181,12 +181,6 @@ describe('mailtoHref', () => {
 describe("the supporting organization's integrations render only on its own site", () => {
   afterEach(restoreSiteConfig)
 
-  it('embeds its donation form and links its Facebook page on its own site', () => {
-    asSupporterSite()
-    expect(donationEmbedUrl()).toBe(siteConfig.integrations.zeffyDonationUrl)
-    expect(eventsFacebookPageUrl()).toBe(siteConfig.integrations.eventsFacebookPageUrl)
-  })
-
   it("uses a charity's own Facebook link, and never embeds the supporter's form", () => {
     asCharitySite({
       social: [

@@ -277,7 +277,7 @@ export const siteConfig: SiteConfig = {
   ein: '',
   nonprofitStatus: '',
   phone: { display: '(928) 830-0085', tel: '+19288300085' },
-  addresses: [],
+  addresses: [{ label: 'Location', lines: ['Phoenix, AZ'], mapUrl: '' }],
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
@@ -295,6 +295,8 @@ export const siteConfig: SiteConfig = {
     showPrograms: true,
     showEvents: true,
   },
+  // Not published on the charity's own site, so nothing here is guessed.
+  pending: ['ein', 'guidestar', 'social', 'team'],
   integrations: {
     zeffyDonationUrl: '',
     idealistUrl: '',
@@ -489,13 +491,13 @@ export function irsStatusHref(): string {
   return `https://projects.propublica.org/nonprofits/organizations/${digits}`
 }
 
-/** True while `siteConfig` still holds Free For Charity's own details, not the charity's. */
+/** True while `siteConfig` still holds the supporting organization's own details. */
 const usesSupporterDetails = () => siteConfig.name === siteConfig.supportedBy.name
 
 /** The organization the privacy, cookie and terms pages speak for. */
 export const policyName = () => (usesSupporterDetails() ? 'greenrecon.org' : siteConfig.name)
 
-/** Added after the name where those pages give Free For Charity's contact details. */
+/** Added after the name where those pages give the supporting organization's contact details. */
 export const policyCareOf = () =>
   usesSupporterDetails()
     ? `, care of ${siteConfig.supportedBy.name}, which provides this website`

@@ -30,6 +30,8 @@ try {
 
 const nextConfig: NextConfig = {
   output: 'export',
+  // The copied pages link to folders (`about/`), and so do the policy links.
+  trailingSlash: true,
   env: {
     EVENTS_SOURCES_CONFIGURED: eventsSourcesConfigured ? 'true' : '',
     EVENTS_SNAPSHOT_HAS_EVENTS: eventsSnapshotHasEvents ? 'true' : '',

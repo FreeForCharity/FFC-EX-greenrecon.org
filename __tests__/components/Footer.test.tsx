@@ -78,8 +78,13 @@ describe('Footer component', () => {
   })
 
   it('renders the EIN from siteConfig', () => {
-    render(<Footer />)
-    expect(screen.getByText(`${siteConfig.name} EIN: ${siteConfig.ein}`)).toBeInTheDocument()
+    asCharitySite()
+    try {
+      render(<Footer />)
+      expect(screen.getByText(`${siteConfig.name} EIN: ${siteConfig.ein}`)).toBeInTheDocument()
+    } finally {
+      restoreSiteConfig()
+    }
   })
 
   it('renders the phone number from siteConfig as a tel link', () => {

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { siteConfig, siteUrl } from '@/lib/site.config'
+import { publishedPhone, siteConfig, siteUrl } from '@/lib/site.config'
+import ContactEmail from '@/components/ui/ContactEmail'
+import ContactLocation, { hasContactLocation } from '@/components/ui/ContactLocation'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -11,16 +13,17 @@ export const metadata: Metadata = {
 // Update this date when the policy changes
 const LAST_UPDATED = 'December 25, 2026'
 
-const p = 'text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]'
-const li = 'text-[14px] text-[#666] leading-[24px] font-[500]'
-const h3 = 'text-[18px] text-[#333] pb-[10px] leading-[24px] font-[700]'
+const p = 'text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]'
+const li = 'text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]'
+const h3 = 'text-[1.125rem] text-[#333] pb-[10px] leading-[1.5rem] font-[700]'
 
 export default function CookiePolicy() {
+  const phone = publishedPhone()
   return (
     <main id="main-content" className="pt-[140px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="aria-font">
-          <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
+          <h1 className="text-[1.875rem] text-[#333] pb-[10px] leading-[1em] font-[500]">
             <strong>Cookie Policy</strong>
           </h1>
           <p className={p}>
@@ -29,7 +32,7 @@ export default function CookiePolicy() {
           {/* Section 1 */}
           <ol className="list-decimal list-inside pb-[1em]">
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>What Are Cookies?</strong>
               </h2>
             </li>
@@ -44,7 +47,7 @@ export default function CookiePolicy() {
           {/* Section 2 */}
           <ol className="list-decimal list-inside pb-[1em]" start={2}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>How We Use Cookies</strong>
               </h2>
             </li>
@@ -56,7 +59,7 @@ export default function CookiePolicy() {
           {/* Section 3 */}
           <ol className="list-decimal list-inside pb-[1em]" start={3}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>Types of Cookies We Use</strong>
               </h2>
             </li>
@@ -91,7 +94,7 @@ export default function CookiePolicy() {
           {/* Section 4 */}
           <ol className="list-decimal list-inside pb-[1em]" start={4}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>How to Manage Cookies</strong>
               </h2>
             </li>
@@ -122,7 +125,7 @@ export default function CookiePolicy() {
           {/* Section 5 */}
           <ol className="list-decimal list-inside pb-[1em]" start={5}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>Do Not Track Signals</strong>
               </h2>
             </li>
@@ -135,7 +138,7 @@ export default function CookiePolicy() {
           {/* Section 6 */}
           <ol className="list-decimal list-inside pb-[1em]" start={6}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>Updates to This Cookie Policy</strong>
               </h2>
             </li>
@@ -148,7 +151,7 @@ export default function CookiePolicy() {
           {/* Section 7 */}
           <ol className="list-decimal list-inside pb-[1em]" start={7}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>Contact Us</strong>
               </h2>
             </li>
@@ -157,18 +160,26 @@ export default function CookiePolicy() {
           <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
             <li className={li}>
               <strong>Email:</strong>{' '}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-[#0062cc] underline">
-                {siteConfig.contactEmail}
-              </a>
+              <ContactEmail email={siteConfig.contactEmail} className="text-[#0062cc] underline" />
             </li>
-            <li className={li}>
-              <strong>Phone:</strong> {siteConfig.phone.display}
-            </li>
+            {phone && (
+              <li className={li}>
+                <strong>Phone:</strong>{' '}
+                <a href={`tel:${phone.tel}`} className="text-[#0062cc] underline">
+                  {phone.display}
+                </a>
+              </li>
+            )}
+            {hasContactLocation() && (
+              <li className={li}>
+                <strong>Location:</strong> <ContactLocation />
+              </li>
+            )}
           </ul>
           {/* Section 8 */}
           <ol className="list-decimal list-inside pb-[1em]" start={8}>
             <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+              <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
                 <strong>More Information</strong>
               </h2>
             </li>

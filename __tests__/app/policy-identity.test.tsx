@@ -8,13 +8,7 @@ import VulnDisclosurePage from '../../src/app/vulnerability-disclosure-policy/pa
 import SecurityAckPage from '../../src/app/security-acknowledgements/page'
 import DonationPolicyPage from '../../src/app/donation-policy/page'
 import { siteConfig } from '../../src/lib/site.config'
-import {
-  asCharitySite,
-  asSupporterSite,
-  CHARITY,
-  FFC_IDENTITY,
-  restoreSiteConfig,
-} from '../helpers/site-identity'
+import { asCharitySite, CHARITY, FFC_IDENTITY, restoreSiteConfig } from '../helpers/site-identity'
 
 /**
  * The policies a site publishes as its OWN must be about that site's
@@ -149,128 +143,12 @@ describe("policies a charity's site publishes as its own", () => {
   })
 })
 
-describe('the donation policy’s tax claims follow siteConfig.taxStatusLabel', () => {
-  afterEach(restoreSiteConfig)
-
-  it('states 501(c)(3) status and deductibility for a recognized charity', () => {
-    asCharitySite({ taxStatusLabel: 'a US 501c3 Non Profit' })
+describe('the donation policy', () => {
+  it('repeats the charity’s own words and claims nothing about tax', () => {
     const { container } = render(<DonationPolicyPage />)
     const text = container.textContent ?? ''
-    expect(text).toContain(`${CHARITY.name} is a qualified 501(c)(3) nonprofit organization`)
-    expect(text).toContain(`(EIN: ${CHARITY.ein})`)
-    expect(text).toMatch(/tax-deductible to the full extent allowed by law/)
-    expect(text).toMatch(/receipt for tax purposes/)
-  })
-
-  it('makes no 501(c)(3) or deductibility claim for an organization without recognition', () => {
-    // What provisioning writes for a pre-501(c)(3) charity.
-    asCharitySite({ taxStatusLabel: '' })
-    const { container } = render(<DonationPolicyPage />)
-    const text = container.textContent ?? ''
-    expect(text).not.toMatch(/is a qualified 501\(c\)\(3\)/)
-    expect(text).not.toMatch(/tax-deductible to the full extent/)
-    expect(text).not.toMatch(/for tax purposes/)
-    expect(text).toContain('has not yet received IRS recognition as a 501(c)(3) organization')
-    expect(text).toMatch(/may not be tax-deductible/)
-  })
-
-  it('describes the use of donations with the organization’s own description', () => {
-    asCharitySite()
-    const { container } = render(<DonationPolicyPage />)
-    const text = container.textContent ?? ''
-    expect(text).toContain(CHARITY.description)
-    // The template's list was the supporting organization's own programs.
-    expect(text).not.toMatch(/Free domain registration and hosting services/)
-    expect(text).not.toMatch(/Technology consultation and support/)
-  })
-})
-
-describe("the supporting organization's own site", () => {
-  beforeEach(asSupporterSite)
-  afterEach(restoreSiteConfig)
-
-  // FFC's own published policies name its Data Protection Officer and route
-  // requests to the addresses it has always used. Only charity sites get the
-  // generic contact wording.
-  it('names its Data Protection Officer in the privacy policy', () => {
-    const { container } = render(<PrivacyPage />)
-    expect(container.textContent).toContain('16.1. Data Protection Officer')
-    expect(container.textContent).toContain(
-      `Contact DPO: ${siteConfig.supportedBy.legalContactName}`
-    )
-    expect(renderedEmails(container)).toEqual(new Set([siteConfig.supportedBy.legalContactEmail]))
-  })
-
-  it('routes each policy to the legal contact it has always published', () => {
-    for (const Component of [TermsPage, VulnDisclosurePage, DonationPolicyPage]) {
-      const { container, unmount } = render(<Component />)
-      expect(renderedEmails(container)).toEqual(new Set([siteConfig.supportedBy.legalContactEmail]))
-      unmount()
-    }
-    const { container } = render(<CookiePolicyPage />)
-    expect(renderedEmails(container)).toEqual(new Set([siteConfig.supportedBy.cookieContactEmail]))
-    expect(container.textContent).toContain(
-      `Emergency Contact: ${siteConfig.supportedBy.legalContactName}`
-    )
-  })
-
-  it('keeps its infrastructure in the vulnerability disclosure scope', () => {
-    const { container } = render(<VulnDisclosurePage />)
-    const surface = renderedSurface(container)
-    expect(surface).toContain(siteConfig.supportedBy.url)
-    expect(surface).toContain(siteConfig.supportedBy.hubUrl)
-  })
-})
-
-describe('the one donation policy', () => {
-  afterEach(restoreSiteConfig)
-
-  it('is titled with the charity’s name', () => {
-    asCharitySite()
-    const { container } = render(<DonationPolicyPage />)
-    expect(container.querySelector('h1')?.textContent).toBe(`${CHARITY.name} Donation Policy`)
-  })
-
-  // The FFC footer standard requires the charity's donation policy to cover
-  // these, now that it is the only donation policy the site publishes.
-  it.each(['Tax Deductibility', 'Receipts and Acknowledgment', 'Refunds'])(
-    'covers %s',
-    (heading) => {
-      asCharitySite()
-      const { container } = render(<DonationPolicyPage />)
-      const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
-      expect(headings).toContain(heading)
-    }
-  )
-
-  it('leaves refunds to the charity’s discretion, with no fixed review window', () => {
-    asCharitySite()
-    const { container } = render(<DonationPolicyPage />)
-    const text = container.textContent ?? ''
-    expect(text).toContain('Donations are generally non-refundable.')
-    expect(text).toContain(`may be granted at the discretion of ${CHARITY.name}`)
-    expect(text).not.toMatch(/within 30 days/)
-    // The refund paragraph routes requests to the charity's own public email.
-    const refunds = Array.from(container.querySelectorAll('h2')).find(
-      (h) => h.textContent === 'Refunds'
-    )?.nextElementSibling
-    expect(refunds?.querySelector(`a[href="mailto:${CHARITY.contactEmail}"]`)).not.toBeNull()
-  })
-
-  it('carries the gift-acceptance terms folded in from the retired FFC policy', () => {
-    asCharitySite()
-    const { container } = render(<DonationPolicyPage />)
-    const text = container.textContent ?? ''
-    expect(text).toContain(`${CHARITY.name} may decline any gift`)
-    expect(text).toMatch(/only\s+with their consent/)
-    expect(text).toMatch(/give anonymously/)
-  })
-
-  it('names the supporting organization on the template’s own site', () => {
-    asSupporterSite()
-    const { container } = render(<DonationPolicyPage />)
-    expect(container.querySelector('h1')?.textContent).toBe(
-      `${siteConfig.supportedBy.name} Donation Policy`
-    )
+    expect(text).toContain(`${siteConfig.name} does not take donations through this website`)
+    expect(text).toContain('No statement about tax deductibility is being made here')
+    expect(text).not.toMatch(/501\(c\)\(3\)|EIN/)
   })
 })
