@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "prebuild": "node scripts/fetch-events.mjs && node scripts/generate-site-profile.cjs",
-    "build": "next build",
+    "build": "next build && node scripts/ffc-wrap-policy-pages.mjs out && node scripts/ffc-not-found.mjs out",
     "analyze": "ANALYZE=true next build --webpack",
     "preview": "pnpm exec serve out -l 3000",
     "lint": "eslint",

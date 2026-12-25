@@ -11,6 +11,11 @@ Single-page Next.js 16 website (exact version in `package.json`) built with App 
 The "Manage this site" link in the website footer points here. Anyone on the charity's team who
 wants to change the website starts with this section.
 
+> **This is a copy.** greenrecon.org itself runs from the charity's own Cloudflare account. This
+> repository holds a copy of it, taken on December 25, 2026 and shown at
+> <https://freeforcharity.github.io/FFC-EX-greenrecon.org/index.html>. A change made here does not
+> change greenrecon.org.
+
 ### Site owners: the charity's staff and board
 
 You decide what the site says. You do not need to know any code. You describe a change in plain
@@ -695,7 +700,7 @@ Both platforms provide identical workflows:
 
 **Coexistence with GitHub Pages:**
 
-- Keep GitHub Pages for production (the default *.github.io URL, or your custom domain if configured)
+- Keep GitHub Pages for production (the default \*.github.io URL, or your custom domain if configured)
 - Use Cloudflare Pages or Vercel for PR previews only
 - No conflicts between systems
 

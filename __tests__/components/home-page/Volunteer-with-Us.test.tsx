@@ -7,6 +7,7 @@ import {
   asSupporterSite,
   CHARITY,
   restoreSiteConfig,
+  SUPPORTER_INTEGRATIONS,
 } from '../../helpers/site-identity'
 
 describe('Volunteer-with-Us', () => {
@@ -36,7 +37,7 @@ describe('Volunteer-with-Us', () => {
     const { container } = render(<Volunteer />)
     const link = screen.getByRole('link', { name: 'Volunteer' })
     expect(link).toHaveAttribute('href', 'https://www.idealist.org/en/nonprofit/riverbend-test')
-    expect(container.innerHTML).not.toContain(siteConfig.integrations.idealistUrl)
+    expect(container.innerHTML).not.toContain(SUPPORTER_INTEGRATIONS.idealistUrl)
   })
 
   it('opens an external volunteer page in a new tab whatever the scheme casing', () => {

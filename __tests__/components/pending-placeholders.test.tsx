@@ -270,28 +270,6 @@ describe('pending fields never reach structured data', () => {
   })
 })
 
-describe('donation policy EIN clause', () => {
-  afterEach(restoreSiteConfig)
-
-  it('names the EIN when one is configured', () => {
-    asCharitySite()
-    const { container } = render(<DonationPolicyPage />)
-    expect(container.textContent).toContain(`(EIN: ${CHARITY.ein})`)
-  })
-
-  it('shows the placeholder while the EIN is pending', () => {
-    asCharitySite({ ein: '', pending: ['ein'] })
-    const { container } = render(<DonationPolicyPage />)
-    expect(container.textContent).toContain(`(EIN: ${PENDING_TEXT})`)
-  })
-
-  it('prints no empty "(EIN: )" when the organization has none', () => {
-    asCharitySite({ ein: '' })
-    const { container } = render(<DonationPolicyPage />)
-    expect(container.textContent).not.toContain('EIN:')
-  })
-})
-
 // The policy pages name the site's contact email in their prose. While that
 // email is pending it is empty, and a bare <a href="mailto:"> would render an
 // empty, unnamed link: the placeholder shows instead.

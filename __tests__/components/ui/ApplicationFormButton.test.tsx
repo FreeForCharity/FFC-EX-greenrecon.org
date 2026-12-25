@@ -1,8 +1,13 @@
 import React from 'react'
 import { render, screen, fireEvent } from '@testing-library/react'
 import ApplicationFormButton from '../../../src/components/ui/ApplicationFormButton'
+import { asSupporterSite, restoreSiteConfig } from '../../helpers/site-identity'
 
 describe('ApplicationFormButton', () => {
+  // Only the supporting organization's own site has an application form.
+  beforeEach(asSupporterSite)
+  afterEach(restoreSiteConfig)
+
   it('renders with the default button label when no text prop is provided', () => {
     render(<ApplicationFormButton />)
     expect(

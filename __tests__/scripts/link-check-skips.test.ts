@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { siteConfig } from '../../src/lib/site.config'
+import { SUPPORTER_INTEGRATIONS } from '../helpers/site-identity'
 
 /**
  * The link checker's skip list, measured against the URLs this build actually
@@ -29,8 +29,8 @@ const isSkipped = (url: string) => skips.some((pattern) => new RegExp(pattern).t
 describe('linkinator skip list', () => {
   it('skips the configured Zeffy donation-form embed', () => {
     // The iframe src the supporting organization's own site renders.
-    expect(siteConfig.integrations.zeffyDonationUrl).toMatch(/^https:\/\/www\.zeffy\.com\//)
-    expect(isSkipped(siteConfig.integrations.zeffyDonationUrl)).toBe(true)
+    expect(SUPPORTER_INTEGRATIONS.zeffyDonationUrl).toMatch(/^https:\/\/www\.zeffy\.com\//)
+    expect(isSkipped(SUPPORTER_INTEGRATIONS.zeffyDonationUrl)).toBe(true)
   })
 
   it('skips a rebranded charity donationUrl pointing at a Zeffy form', () => {

@@ -9,6 +9,7 @@ import {
   asSupporterSite,
   CHARITY,
   restoreSiteConfig,
+  SUPPORTER_INTEGRATIONS,
 } from '../../helpers/site-identity'
 
 describe('SupportFreeForCharity', () => {
@@ -67,7 +68,7 @@ describe('SupportFreeForCharity', () => {
     asCharitySite({ donationUrl: 'https://www.zeffy.com/en-US/donation-form/riverbend-test' })
     const { container } = render(<Support />)
     expect(container.querySelector('iframe')).toBeNull()
-    expect(container.innerHTML).not.toContain(siteConfig.integrations.zeffyDonationUrl)
+    expect(container.innerHTML).not.toContain(SUPPORTER_INTEGRATIONS.zeffyDonationUrl)
     const link = screen.getByRole('link', { name: `Donate to ${CHARITY.name}` })
     expect(link).toHaveAttribute('href', 'https://www.zeffy.com/en-US/donation-form/riverbend-test')
     expect(link).toHaveAttribute('target', '_blank')
