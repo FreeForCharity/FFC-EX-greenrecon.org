@@ -1,0 +1,51 @@
+# TEMPORARY, branch only: reads the public pages of two live sites. Publishes nothing. Not for main.
+name: zz tmp capture
+on:
+  push:
+    branches: [claude/project-thread-6concb]
+    paths: ['.tmp-capture/run.txt']
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Headers and DNS
+        run: |
+          mkdir -p out; cd out
+          for d in greenrecon.org avengedfastpitch.org; do
+            {
+              for t in NS A AAAA MX TXT SOA CAA DS; do echo "## $t"; dig +short $d $t; done
+              for n in www mail autodiscover autoconfig _dmarc selector1._domainkey selector2._domainkey google._domainkey default._domainkey ftp webmail cpanel staging brevo1._domainkey brevo2._domainkey _mta-sts; do
+                echo "## $n"; dig +short $n.$d A; dig +short $n.$d CNAME; dig +short $n.$d TXT; done
+              echo "## through Cloudflare"; curl -sSI -m 30 https://$d/ || true
+              echo "## the InterServer server itself"; curl -skSI -m 30 --resolve $d:443:192.64.86.202 https://$d/ || true
+              echo "## whois"; curl -sSL -m 30 https://rdap.org/domain/$d || true
+            } > $d.txt 2>&1
+            curl -sS -m 30 -o $d-edge.html https://$d/ || true
+            curl -sk -m 30 -o $d-origin.html --resolve $d:443:192.64.86.202 https://$d/ || true
+            for p in robots.txt sitemap.xml wp-login.php wp-json/ zz-not-here/ .well-known/security.txt feed/ index.php; do
+              printf '%s edge %s origin %s\n' "$p" "$(curl -s -o /dev/null -m 30 -w '%{http_code} %{redirect_url}' https://$d/$p)" "$(curl -sk -o /dev/null -m 30 -w '%{http_code} %{redirect_url}' --resolve $d:443:192.64.86.202 https://$d/$p)"; sleep 1
+            done >> $d.txt
+          done
+      - name: Copy Green Recon as served
+        run: |
+          cd out; mkdir -p edge; cd edge
+          wget -q --mirror --page-requisites --no-parent -e robots=off --wait=0.5 --domains greenrecon.org https://greenrecon.org/ || true
+          for u in sitemap.xml robots.txt 404.html zz-not-here/ site.webmanifest manifest.json favicon.ico; do mkdir -p extra; curl -s -m 30 -o "extra/$(echo $u | tr / _)" https://greenrecon.org/$u; done
+          find . -type f | sort
+      - uses: actions/checkout@v4
+        with: { repository: FreeForCharity/FFC-Cloudflare-Automation, path: hub }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Fresh copy of Avenged Fastpitch
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y httrack >/dev/null
+          cd hub; npm i --no-save --no-audit playwright >/dev/null; npx playwright install --with-deps chromium >/dev/null
+          node scripts/clone-site-static.mjs --domain avengedfastpitch.org --out "$GITHUB_WORKSPACE/out/avenged" --timeout 600 > "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
+          node scripts/sync-runtime-assets.mjs --domain avengedfastpitch.org --dir "$GITHUB_WORKSPACE/out/avenged/avengedfastpitch.org" >> "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
+          tail -60 "$GITHUB_WORKSPACE/out/avenged.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capture, path: out, retention-days: 3, include-hidden-files: true }
