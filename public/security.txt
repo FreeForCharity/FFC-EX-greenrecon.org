@@ -9,11 +9,9 @@
 # reachable file via the root. RFC 9116 §2.5.2 allows multiple Canonical
 # lines to advertise both URLs.
 #
-# Contact is the charity's own address. While the site's email is still
-# awaiting the charity (listed in siteConfig.pending), leave the Contact line
-# out entirely rather than list another organization's address, and add
-# `Contact: mailto:<address>` once the charity supplies one.
+# Contact is the charity's own address, as published on its site.
 
+Contact: mailto:contactus@greenrecon.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://freeforcharity.github.io/FFC-EX-greenrecon.org/.well-known/security.txt
