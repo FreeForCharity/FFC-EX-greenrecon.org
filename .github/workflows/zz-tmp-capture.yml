@@ -35,6 +35,15 @@ jobs:
           wget -q --mirror --page-requisites --no-parent -e robots=off --wait=0.5 --domains greenrecon.org https://greenrecon.org/ || true
           for u in sitemap.xml robots.txt 404.html zz-not-here/ site.webmanifest manifest.json favicon.ico; do mkdir -p extra; curl -s -m 30 -o "extra/$(echo $u | tr / _)" https://greenrecon.org/$u; done
           find . -type f | sort
+      - run: tar czf greenrecon.tgz out
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: greenrecon, path: greenrecon.tgz, retention-days: 3 }
+  avenged:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
       - uses: actions/checkout@v4
         with: { repository: FreeForCharity/FFC-Cloudflare-Automation, path: hub }
       - uses: actions/setup-node@v4
@@ -43,9 +52,11 @@ jobs:
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y httrack >/dev/null
           cd hub; npm i --no-save --no-audit playwright >/dev/null; npx playwright install --with-deps chromium >/dev/null
-          node scripts/clone-site-static.mjs --domain avengedfastpitch.org --out "$GITHUB_WORKSPACE/out/avenged" --timeout 600 > "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
+          mkdir -p "$GITHUB_WORKSPACE/out"; node scripts/clone-site-static.mjs --domain avengedfastpitch.org --out "$GITHUB_WORKSPACE/out/avenged" --timeout 600 > "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
           node scripts/sync-runtime-assets.mjs --domain avengedfastpitch.org --dir "$GITHUB_WORKSPACE/out/avenged/avengedfastpitch.org" >> "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
           tail -60 "$GITHUB_WORKSPACE/out/avenged.log"
+      - run: tar czf avenged.tgz out
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: capture, path: out, retention-days: 3, include-hidden-files: true }
+        with: { name: avenged, path: avenged.tgz, retention-days: 3 }
