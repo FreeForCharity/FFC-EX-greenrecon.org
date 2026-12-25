@@ -73,6 +73,7 @@ describe('public site trust profile', () => {
     const first = getSiteTrustProfile()
     siteConfig.name = 'Rebranded Charity'
     siteConfig.ein = '98-7654321'
+    siteConfig.pending = []
     expect(getSiteTrustProfile().organization.ein).toBe('98-7654321')
     expect(getSiteTrustProfile().siteName).toBe('Rebranded Charity')
     expect(first.siteName).toBe(original.name)

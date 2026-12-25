@@ -277,7 +277,13 @@ export const siteConfig: SiteConfig = {
   ein: '',
   nonprofitStatus: '',
   phone: { display: '(928) 830-0085', tel: '+19288300085' },
-  addresses: [{ label: 'Location', lines: ['Phoenix, AZ'], mapUrl: '' }],
+  addresses: [
+    {
+      label: 'Main Address',
+      lines: ['Phoenix, AZ'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Phoenix+AZ',
+    },
+  ],
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',

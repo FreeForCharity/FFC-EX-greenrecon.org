@@ -57,9 +57,22 @@ export function withFooterFieldsPending(): void {
   } satisfies Partial<SiteConfig>)
 }
 
+/**
+ * The supporting organization's own form links, as the template ships them. This
+ * site's config leaves them empty, so the tests about that other state bring them.
+ */
+export const SUPPORTER_INTEGRATIONS: SiteConfig['integrations'] = {
+  zeffyDonationUrl: 'https://www.zeffy.com/embed/donation-form/free-for-charity-endowment-fund',
+  idealistUrl:
+    'https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities',
+  eventsFacebookPageUrl: 'https://www.facebook.com/freeforcharity',
+  microsoftFormUrl: 'https://forms.office.com/r/vePxGq6JqG',
+}
+
 /** The supporting organization's own site: the template as shipped. */
 export function asSupporterSite(): void {
   siteConfig.name = siteConfig.supportedBy.name
+  siteConfig.integrations = { ...SUPPORTER_INTEGRATIONS }
 }
 
 /** A provisioned charity's identity. Every value is deliberately not FFC's. */
