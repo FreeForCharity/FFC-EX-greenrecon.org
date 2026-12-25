@@ -256,7 +256,7 @@ async function smoke() {
     // branded heading is in the response.
     record(
       '404 page renders the branded heading',
-      /can[&#x27;']?t find that page/i.test(body),
+      /get you back on course/i.test(body),
       `status ${notFoundRes.status}`
     )
   }
