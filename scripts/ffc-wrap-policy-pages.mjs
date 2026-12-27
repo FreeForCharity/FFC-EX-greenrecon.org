@@ -248,9 +248,12 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
   if (route) {
+    // The policy page's own canonical is a full address, and search engines ignore a relative one.
+    const own = /<link\b[^>]*rel=["']canonical["'][^>]*href=["'](https?:\/\/[^"']+)["']/i.exec(String(policyHtml));
+    const canonical = own ? own[1] : `/${route}${depthOverride === 0 ? '' : '/'}`;
     out = out.replace(
       /<\/title>/i,
-      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">${about ? about[0] : ''}`,
+      () => `</title><link rel="canonical" href="${canonical}">${about ? about[0] : ''}`,
     );
   }
   return out;
