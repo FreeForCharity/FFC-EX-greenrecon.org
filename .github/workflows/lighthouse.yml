@@ -162,6 +162,11 @@ jobs:
           echo "✅ Lighthouse CI completed successfully"
           echo "📥 Full reports available in workflow artifacts"
 
+      - name: Temp list of failing audits
+        if: always()
+        run: |
+          for f in .lighthouseci/lhr-*.json; do jq -r '.requestedUrl as $u | . as $r | (.categories.accessibility.auditRefs+.categories.seo.auditRefs)[] | select(.weight>0) | . as $w | $r.audits[.id] | select(.score!=null and .score<1) | "LH \($u) \(.id) w=\($w.weight) " + ((.details.items // [])[0:12] | map((.node.selector // .url // "") + " :: " + ((.node.snippet // "")[0:160]) + " :: " + ((.node.explanation // .source.text // "")[0:260] | gsub("\n";" "))) | join("\nLH    "))' "$f"; done | awk '!s[$0]++'
+
       - name: Upload Lighthouse reports
         uses: actions/upload-artifact@v7
         if: always()
