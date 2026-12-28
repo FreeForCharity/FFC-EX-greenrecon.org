@@ -17,7 +17,7 @@
 Contact: mailto:contactus@greenrecon.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://freeforcharity.github.io/FFC-EX-greenrecon.org/.well-known/security.txt
-Canonical: https://freeforcharity.github.io/FFC-EX-greenrecon.org/security.txt
-Policy: https://freeforcharity.github.io/FFC-EX-greenrecon.org/vulnerability-disclosure-policy
-Acknowledgments: https://freeforcharity.github.io/FFC-EX-greenrecon.org/security-acknowledgements
+Canonical: https://greenrecon.org/.well-known/security.txt
+Canonical: https://greenrecon.org/security.txt
+Policy: https://greenrecon.org/vulnerability-disclosure-policy
+Acknowledgments: https://greenrecon.org/security-acknowledgements

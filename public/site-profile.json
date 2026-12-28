@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ffc.site-profile.v1",
-  "siteId": "https://freeforcharity.github.io",
-  "siteName": "Free For Charity",
-  "canonicalUrl": "https://freeforcharity.github.io",
+  "siteId": "https://greenrecon.org",
+  "siteName": "Green Recon",
+  "canonicalUrl": "https://greenrecon.org",
   "organization": {
-    "name": "Free For Charity",
-    "ein": "46-2471893",
-    "nonprofitStatus": "https://schema.org/Nonprofit501c3"
+    "name": "Green Recon",
+    "ein": null,
+    "nonprofitStatus": null
   },
   "supportedBy": {
     "name": "Free For Charity",
@@ -18,14 +18,14 @@
     "branch": "main"
   },
   "contacts": {
-    "primaryEmail": "clarkemoyer@freeforcharity.org",
-    "vulnerabilityDisclosureUrl": "https://freeforcharity.github.io/vulnerability-disclosure-policy"
+    "primaryEmail": "contactus@greenrecon.org",
+    "vulnerabilityDisclosureUrl": "https://greenrecon.org/vulnerability-disclosure-policy"
   },
   "profileEndpoints": {
-    "siteProfile": "https://freeforcharity.github.io/site-profile.json",
-    "securityTxt": "https://freeforcharity.github.io/security.txt",
-    "sitemap": "https://freeforcharity.github.io/sitemap.xml",
-    "robots": "https://freeforcharity.github.io/robots.txt"
+    "siteProfile": "https://greenrecon.org/site-profile.json",
+    "securityTxt": "https://greenrecon.org/security.txt",
+    "sitemap": "https://greenrecon.org/sitemap.xml",
+    "robots": "https://greenrecon.org/robots.txt"
   },
   "trust": {
     "generatedBy": "Free For Charity template factory",

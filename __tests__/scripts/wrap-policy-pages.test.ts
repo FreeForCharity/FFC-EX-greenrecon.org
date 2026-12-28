@@ -10,8 +10,10 @@ function wrap(head: string): string {
   const shell =
     '<html><head><title>Home</title><link rel="canonical" href="https://charity.example/"></head><body><nav></nav><main>x</main></body></html>'
   const policy = `<html><head><title>Cookies</title>${head}</head><body><main><h1>Cookies</h1></main></body></html>`
-  const code = `import(${JSON.stringify(script)}).then((m) => process.stdout.write(m.wrapPolicyPage(${JSON.stringify(shell)}, ${JSON.stringify(policy)}, 'cookie-policy')))`
-  return execFileSync(process.execPath, ['-e', code], { encoding: 'utf8' })
+  // The values travel as arguments, never inside the code.
+  const code =
+    "import(process.argv[1]).then((m) => process.stdout.write(m.wrapPolicyPage(process.argv[2], process.argv[3], 'cookie-policy')))"
+  return execFileSync(process.execPath, ['-e', code, script, shell, policy], { encoding: 'utf8' })
 }
 
 describe('policy pages in the site design', () => {
